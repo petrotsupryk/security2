@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class Security2Application {
 
 	public static void main(String[] args) {
-		SpringApplication.run(Security2Application.class, args);
+        SpringApplication.run(Security2Application.class, args);
 	}
 
 }
