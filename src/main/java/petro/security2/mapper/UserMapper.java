@@ -1,0 +1,13 @@
+package petro.security2.mapper;
+
+import org.mapstruct.Mapper;
+import org.mapstruct.NullValuePropertyMappingStrategy;
+import petro.security2.model.enums.RegistrationStatus;
+
+@Mapper(
+        componentModel = "spring",
+        nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,
+        imports = {Object.class, RegistrationStatus.class}
+)
+public interface UserMapper {
+}
