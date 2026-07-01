@@ -10,5 +10,5 @@ public interface AuthService {
 
     CustomResponse<UserProfileDto> registration(RegistrationRequest registrationRequest);
 
-    CustomResponse<UserProfileDto> refreshToken(String token);
+    CustomResponse<UserProfileDto> refreshToken(String refreshToken);
 }
