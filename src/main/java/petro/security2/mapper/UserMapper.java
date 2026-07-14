@@ -10,7 +10,9 @@ import petro.security2.model.entity.User;
 import petro.security2.model.enums.RegistrationStatus;
 import petro.security2.model.request.RegistrationRequest;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 
 @Mapper(
         componentModel = "spring",
@@ -20,15 +22,15 @@ import java.util.List;
 public interface UserMapper {
     @Mapping(target = "password", ignore = true)
     @Mapping(target = "roles", ignore = true)
-    @Mapping(target = "registrationStatus", expression = "java(registrationStatus.ACTIVE)")
+    @Mapping(target = "registrationStatus", expression = "java(RegistrationStatus.ACTIVE)")
     User convertRegistrationRequestToUser(RegistrationRequest registrationRequest);
 
     @Mapping(target = "token", source = "token")
     @Mapping(target = "refreshToken", source = "refreshToken")
-    @Mapping(target = "roles", source = "java(convertRolesToRoleDto(user.getRoles()))")
+    @Mapping(target = "roles", expression = "java(convertRolesToRoleDto(user.getRoles()))")
     UserProfileDto convertUserToUserProfileDto(User user, String token, String refreshToken);
 
-    default List<RoleDto> convertRolesToRoleDto(List<Role> roles) {
+    default List<RoleDto> convertRolesToRoleDto(Collection<Role> roles) {
         return roles.stream()
                 .map(role -> new RoleDto(role.getId(), role.getName()))
                 .toList();

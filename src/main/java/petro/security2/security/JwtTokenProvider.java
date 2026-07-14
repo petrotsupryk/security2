@@ -18,10 +18,10 @@ import java.util.Map;
 @Component
 public class JwtTokenProvider {
     private final SecretKey secretKey;
-    private final long expirationTime;
+    private final Long expirationTime;
 
-    public JwtTokenProvider(@Value("jwt.secret") String jwtSecret,
-                            @Value("jwt.expiration") long expirationTime) {
+    public JwtTokenProvider(@Value("${jwt.secret}") String jwtSecret,
+                            @Value("${jwt.expiration}") long expirationTime) {
         this.expirationTime = expirationTime;
         this.secretKey = getSecretKey(jwtSecret);
     }
@@ -32,7 +32,7 @@ public class JwtTokenProvider {
         claims.put(AuthenticationConstants.USERNAME, user.getUsername());
         claims.put(AuthenticationConstants.EMAIL, user.getEmail());
         claims.put(AuthenticationConstants.USER_REGISTRATION_STATUS, user.getRegistrationStatus());
-        claims.put(AuthenticationConstants.LAST_LOGIN, LocalDateTime.now());
+        claims.put(AuthenticationConstants.LAST_LOGIN, LocalDateTime.now().toString());
         List<String> roles = user.getRoles()
                 .stream()
                 .map(role -> role.getName())

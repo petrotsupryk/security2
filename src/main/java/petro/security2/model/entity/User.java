@@ -8,6 +8,7 @@ import petro.security2.model.enums.RegistrationStatus;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
