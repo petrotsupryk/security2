@@ -31,7 +31,7 @@ public class JwtTokenProvider {
         claims.put(AuthenticationConstants.USER_ID, user.getId());
         claims.put(AuthenticationConstants.USERNAME, user.getUsername());
         claims.put(AuthenticationConstants.EMAIL, user.getEmail());
-        claims.put(AuthenticationConstants.USER_REGISTRATION_STATUS, user.getRegistrationStatus());
+        claims.put(AuthenticationConstants.USER_REGISTRATION_STATUS, user.getRegistrationStatus().name());
         claims.put(AuthenticationConstants.LAST_LOGIN, LocalDateTime.now().toString());
         List<String> roles = user.getRoles()
                 .stream()
@@ -92,6 +92,7 @@ public class JwtTokenProvider {
                 .setSubject(subject)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + expirationTime))
+                .signWith(secretKey, SignatureAlgorithm.HS512)
                 .compact();
     }
 }

@@ -27,7 +27,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class JwtRequestFilter extends OncePerRequestFilter {
     private final static String AUTHORIZATION_HEADER = "Authorization";
-    private final static String BEARER_PREFIX = "Bearer";
+    private final static String BEARER_PREFIX = "Bearer ";
     private final static String LOGIN_PATH = "/auth/login";
     private final static String REGISTRATION_PATH = "/auth/registration";
 
@@ -71,8 +71,8 @@ public class JwtRequestFilter extends OncePerRequestFilter {
                 handleUnExceptedException(response, e);
                 return;
             }
-            filterChain.doFilter(request, response);
         }
+        filterChain.doFilter(request, response);
     }
 
     private void handleExpiredJwtException(String url, String jwt, HttpServletResponse response) throws IOException {
